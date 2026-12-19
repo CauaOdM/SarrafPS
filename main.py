@@ -27,19 +27,30 @@ messages = [
      }
 ]
 
+thinking = False
+
 
 while True:
-    question = input("O que você deseja saber ou fazer? ").strip()
+    question = input("chat: ").strip()
 
     if not question:
          continue
 
-    if question.upper() == "/SAIR":
+    if question.lower() == "/exit":
             print("Até mais!")
             break
-    if question.upper() == "/CLEAN":
+    if question.lower() == "/clear":
          messages = messages[0:1]
          continue
+    if question.lower() == "/think":
+         thinking = True
+         print("Thinking mode ativado!")
+         continue
+    if question.lower() == "/fast":
+         thinking = False
+         print("Fast mode ativado!")
+         continue
+         
     
     messages.append(
          {
@@ -48,7 +59,7 @@ while True:
         }
         )
 
-    response = chat(model, messages=messages, stream=True)
+    response = chat(model, messages=messages, stream=True,think=thinking)
     complete = ""
 
     for part in response:
