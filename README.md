@@ -68,8 +68,8 @@ The architecture separates knowledge ingestion from conversational inference, al
 Clone the repository and create a virtual environment:
 
 ```bash
-git clone <repository-url>
-cd <repository-directory>
+git clone https://github.com/CauaOdM/SarrafPS
+cd SarrafPS
 
 python -m venv .venv
 source .venv/Scripts/activate
